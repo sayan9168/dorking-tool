@@ -380,7 +380,6 @@
 
   <script>
     const dorks = [
-      // Login Pages
       { cat: "Login Pages", name: "Admin Login", query: 'inurl:admin | inurl:login | inurl:signin | inurl:auth "admin"', danger: false },
       { cat: "Login Pages", name: "Admin Panel", query: 'intitle:"admin panel" | intitle:"admin login" | intitle:"control panel"', danger: false },
       { cat: "Login Pages", name: "phpMyAdmin", query: 'inurl:phpmyadmin | intitle:"phpMyAdmin"', danger: true },
@@ -389,8 +388,6 @@
       { cat: "Login Pages", name: "Joomla Login", query: 'inurl:administrator | intitle:"Joomla! Administration"', danger: false },
       { cat: "Login Pages", name: "Drupal Login", query: 'inurl:user/login | intitle:"Drupal"', danger: false },
       { cat: "Login Pages", name: "Dashboard", query: 'intitle:"dashboard" inurl:login | inurl:admin', danger: false },
-
-      // Sensitive Files
       { cat: "Sensitive Files", name: "PDF Documents", query: 'filetype:pdf', danger: false },
       { cat: "Sensitive Files", name: "Excel Spreadsheets", query: 'filetype:xls | filetype:xlsx', danger: false },
       { cat: "Sensitive Files", name: "Word Documents", query: 'filetype:doc | filetype:docx', danger: false },
@@ -401,16 +398,12 @@
       { cat: "Sensitive Files", name: "Password Files", query: 'filetype:txt "password" | "passwd" | "credentials"', danger: true },
       { cat: "Sensitive Files", name: "CSV Data", query: 'filetype:csv', danger: false },
       { cat: "Sensitive Files", name: "XML Files", query: 'filetype:xml', danger: false },
-
-      // Directory Listing
       { cat: "Directory Listing", name: "Index of /", query: 'intitle:"index of /"', danger: true },
       { cat: "Directory Listing", name: "Parent Directory", query: 'intitle:"index of" "parent directory"', danger: true },
       { cat: "Directory Listing", name: "Backup Directory", query: 'intitle:"index of" backup | bak | old', danger: true },
       { cat: "Directory Listing", name: "Admin Directory", query: 'intitle:"index of" admin | administrator', danger: true },
       { cat: "Directory Listing", name: "Config Directory", query: 'intitle:"index of" config | configuration', danger: true },
       { cat: "Directory Listing", name: "Database Directory", query: 'intitle:"index of" database | db | sql', danger: true },
-
-      // Configuration
       { cat: "Configuration", name: ".env Files", query: 'filename:.env | inurl:.env', danger: true },
       { cat: "Configuration", name: "wp-config.php", query: 'inurl:wp-config.php', danger: true },
       { cat: "Configuration", name: "web.config", query: 'inurl:web.config', danger: true },
@@ -419,8 +412,6 @@
       { cat: "Configuration", name: "application.properties", query: 'filename:application.properties | filename:application.yml', danger: true },
       { cat: "Configuration", name: "Docker Compose", query: 'filename:docker-compose.yml | filename:Dockerfile', danger: false },
       { cat: "Configuration", name: "Kubernetes Config", query: 'filename:*.yaml "apiVersion" "kind: Secret"', danger: true },
-
-      // Database & API
       { cat: "Database & API", name: "API Keys", query: '"api_key" | "apikey" | "api-key" | "access_token"', danger: true },
       { cat: "Database & API", name: "AWS Keys", query: '"AKIA" | "aws_access_key" | "aws_secret"', danger: true },
       { cat: "Database & API", name: "Database Connection", query: '"mysql_connect" | "mysqli_connect" | "PDO(" | "mongodb://"', danger: true },
@@ -428,41 +419,29 @@
       { cat: "Database & API", name: "GraphQL", query: 'inurl:graphql | intitle:"GraphQL"', danger: false },
       { cat: "Database & API", name: "phpinfo()", query: 'intitle:"phpinfo()" | inurl:phpinfo.php', danger: true },
       { cat: "Database & API", name: "Exposed API", query: 'inurl:/api/ | inurl:/v1/ | inurl:/v2/', danger: false },
-
-      // Email & Contact
       { cat: "Email & Contact", name: "Email Lists", query: 'filetype:txt | filetype:csv "email" | "@"', danger: false },
       { cat: "Email & Contact", name: "Contact Pages", query: 'intitle:"contact us" | inurl:contact', danger: false },
       { cat: "Email & Contact", name: "Staff Directory", query: 'intitle:"staff directory" | "employee directory"', danger: false },
       { cat: "Email & Contact", name: "Mailto Links", query: 'intext:"mailto:"', danger: false },
-
-      // Error Messages
       { cat: "Error Messages", name: "SQL Errors", query: '"SQL syntax" | "mysql_fetch" | "ORA-" | "PostgreSQL query failed"', danger: true },
       { cat: "Error Messages", name: "PHP Errors", query: '"Warning: " | "Fatal error:" | "Parse error:" "on line"', danger: true },
       { cat: "Error Messages", name: "Stack Traces", query: '"Exception in thread" | "Traceback (most recent call last)" | "at com."', danger: true },
       { cat: "Error Messages", name: "Debug Mode", query: '"debug=true" | "DEBUG = True" | intitle:"debug"', danger: true },
-
-      // Cloud & Storage
       { cat: "Cloud & Storage", name: "S3 Buckets", query: 'site:s3.amazonaws.com | "s3.amazonaws.com"', danger: true },
       { cat: "Cloud & Storage", name: "Google Cloud Storage", query: 'site:storage.googleapis.com', danger: true },
       { cat: "Cloud & Storage", name: "Azure Blob", query: 'site:blob.core.windows.net', danger: true },
       { cat: "Cloud & Storage", name: "Exposed Firebase", query: 'inurl:firebaseio.com | "firebase"', danger: true },
       { cat: "Cloud & Storage", name: "Public Share Links", query: 'inurl:share | inurl:public | "shared with me"', danger: false },
-
-      // Vulnerable Parameters
       { cat: "Vulnerable Parameters", name: "ID Parameter", query: 'inurl:id= | inurl:?id=', danger: false },
       { cat: "Vulnerable Parameters", name: "Page Parameter", query: 'inurl:page= | inurl:p=', danger: false },
       { cat: "Vulnerable Parameters", name: "File Parameter", query: 'inurl:file= | inurl:path= | inurl:dir=', danger: true },
       { cat: "Vulnerable Parameters", name: "Redirect Parameter", query: 'inurl:redirect= | inurl:url= | inurl:next= | inurl:return=', danger: true },
       { cat: "Vulnerable Parameters", name: "Search Parameter", query: 'inurl:q= | inurl:search= | inurl:query=', danger: false },
       { cat: "Vulnerable Parameters", name: "Include Parameter", query: 'inurl:include= | inurl:inc= | inurl:require=', danger: true },
-
-      // Subdomains & Related
       { cat: "Subdomains", name: "Subdomain Finder", query: 'site:*.TARGET', danger: false },
       { cat: "Subdomains", name: "Dev / Staging", query: 'site:dev.* | site:staging.* | site:test.* | site:uat.*', danger: false },
       { cat: "Subdomains", name: "API Subdomain", query: 'site:api.* | site:api-.*', danger: false },
       { cat: "Subdomains", name: "Admin Subdomain", query: 'site:admin.* | site:dashboard.*', danger: false },
-
-      // Miscellaneous
       { cat: "Miscellaneous", name: "Robots.txt", query: 'inurl:robots.txt', danger: false },
       { cat: "Miscellaneous", name: "Sitemap", query: 'inurl:sitemap.xml | inurl:sitemap', danger: false },
       { cat: "Miscellaneous", name: "Git Repository", query: 'inurl:.git | intitle:"Index of /.git"', danger: true },
@@ -483,7 +462,6 @@
 
     function buildQuery(base) {
       if (!targetDomain) return base;
-      // Handle special site:*.TARGET
       if (base.includes("TARGET")) {
         return base.replace(/TARGET/g, targetDomain);
       }
@@ -528,7 +506,6 @@
         );
       }
 
-      // Group by category
       const grouped = {};
       filtered.forEach(d => {
         if (!grouped[d.cat]) grouped[d.cat] = [];
@@ -541,15 +518,16 @@
           <div class="category-title">📁 ${cat} <span style="color:var(--muted);font-weight:400;font-size:0.85rem">(${items.length})</span></div>
           <div class="dork-grid">`;
         
-        items.forEach(d => {
+        items.forEach((d, idx) => {
           const q = buildQuery(d.query);
+          const safeId = 'dork-' + cat.replace(/\s+/g, '') + '-' + idx;
           html += `
             <div class="dork-card ${d.danger ? 'danger' : ''}">
               <div class="dork-name">${d.danger ? '⚠️ ' : ''}${d.name}</div>
-              <div class="dork-query">${escapeHtml(q)}</div>
+              <div class="dork-query" id="${safeId}">${escapeHtml(q)}</div>
               <div class="dork-actions">
                 <a href="${googleUrl(q)}" target="_blank" rel="noopener">Search</a>
-                <button onclick="copyText(\\`${escapeAttr(q)}\\`)">Copy</button>
+                <button onclick="copyById('${safeId}')">Copy</button>
               </div>
             </div>`;
         });
@@ -568,11 +546,10 @@
       return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function escapeAttr(str) {
-      return str.replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$/g, "\\$");
-    }
-
-    function copyText(text) {
+    function copyById(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const text = el.textContent;
       navigator.clipboard.writeText(text).then(() => {
         const toast = document.getElementById("toast");
         toast.classList.add("show");
@@ -591,13 +568,11 @@
       renderDorks();
     }
 
-    // Init
     document.getElementById("total-dorks").textContent = dorks.length;
     document.getElementById("categories-count").textContent = getCategories().length - 1;
     renderFilters();
     renderDorks();
 
-    // Enter key support
     document.getElementById("target").addEventListener("keydown", e => {
       if (e.key === "Enter") updateAll();
     });
