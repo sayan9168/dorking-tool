@@ -1,66 +1,63 @@
-# 🔍 Dorking Tool
+# 🔍 Dorking Tool Pro
 
-**Free Google Dork Generator** for Bug Bounty Hunters & Security Researchers.
+**Advanced Free Google Dork Generator** for Bug Bounty Hunters & Security Researchers.
 
 Single HTML file • Zero dependencies • Fully client-side • Perfect for Cloudflare Pages
 
 ![License](https://img.shields.io/badge/license-MIT-blue)
+![Dorks](https://img.shields.io/badge/dorks-110%2B-brightgreen)
 ![Status](https://img.shields.io/badge/status-active-brightgreen)
 
 ## Features
 
-- **80+ ready-to-use Google Dorks** across 11 categories
-- Target domain support (`site:example.com`)
-- One-click Google Search
-- Copy dork to clipboard
-- Real-time search & category filters
-- Danger flags for high-risk dorks
+- **110+ curated Google Dorks** across 12 categories
+- **Multi search engine** — Google, Bing, DuckDuckGo, Yandex
+- **Target domain** support (`site:example.com`) with recent history
+- **Favorites** (⭐) with localStorage persistence
+- **Custom Dork Builder** — build your own queries visually
+- **Export** as TXT or JSON
+- **Operator Cheatsheet** built-in
+- **Copy single / Copy all** in category
+- **Collapsible categories**
+- **Real-time search & filters**
+- **Danger flags** for high-risk dorks
+- **URL param** support (`?target=example.com`)
 - Dark modern UI, fully responsive
 - No API keys, no tracking, no backend
 
 ## Categories
 
-- Login Pages
-- Sensitive Files
-- Directory Listing
-- Configuration
-- Database & API
-- Email & Contact
-- Error Messages
-- Cloud & Storage
-- Vulnerable Parameters
-- Subdomains
-- Miscellaneous
+Login Pages • Sensitive Files • Directory Listing • Configuration • Database & API • Email & Contact • Error Messages • Cloud & Storage • Vulnerable Parameters • Subdomains • Source Code & Git • CMS & Frameworks • Network & Infra
 
-## Live Demo
+## Live Demo / Hosting
 
-You can host it instantly on:
+### Cloudflare Pages (Recommended)
 
-- **Cloudflare Pages** (recommended)
-- GitHub Pages
-- Vercel / Netlify
-
-## How to Host on Cloudflare Pages (Free)
-
-1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com) → **Pages**
-2. Click **Create a project** → **Connect to Git**
-3. Select this repository (`sayan9168/dorking-tool`)
-4. Build settings:
+1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
+2. Select this repository (`sayan9168/dorking-tool`)
+3. Build settings:
    - Framework preset: **None**
    - Build command: *(leave empty)*
    - Build output directory: `/`
-5. Click **Save and Deploy**
+4. **Save and Deploy**
 
-Your tool will be live at `https://dorking-tool.pages.dev` (or custom domain).
+### Other options
+- GitHub Pages
+- Vercel / Netlify (just point to the repo)
 
 ## Local Usage
 
-Just open `index.html` in any modern browser. No server needed.
+Open `index.html` in any modern browser. No server needed.
+
+## License
+
+MIT License — see [LICENSE](LICENSE)
 
 ## Disclaimer
 
-This tool is intended for **ethical security research, bug bounty programs, and educational purposes only**.  
-Unauthorized scanning of systems you do not own or have permission to test is illegal.
+This tool is intended **only** for authorized security testing, bug bounty programs, and educational purposes.  
+Unauthorized scanning of systems you do not own or have explicit permission to test is illegal.  
+The author is not responsible for any misuse.
 
 ## Author
 
