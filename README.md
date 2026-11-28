@@ -5,65 +5,51 @@
 Single HTML file • Zero dependencies • Fully client-side • Perfect for Cloudflare Pages
 
 ![License](https://img.shields.io/badge/license-MIT-blue)
-![Dorks](https://img.shields.io/badge/dorks-110%2B-brightgreen)
+![Dorks](https://img.shields.io/badge/dorks-120%2B-brightgreen)
 ![Status](https://img.shields.io/badge/status-active-brightgreen)
 
 ## Features
 
-- **110+ curated Google Dorks** across 12 categories
-- **Multi search engine** — Google, Bing, DuckDuckGo, Yandex
-- **Target domain** support (`site:example.com`) with recent history
-- **Favorites** (⭐) with localStorage persistence
-- **Custom Dork Builder** — build your own queries visually
-- **Export** as TXT or JSON
-- **Operator Cheatsheet** built-in
-- **Copy single / Copy all** in category
-- **Collapsible categories**
-- **Real-time search & filters**
-- **Danger flags** for high-risk dorks
-- **URL param** support (`?target=example.com`)
-- Dark modern UI, fully responsive
-- No API keys, no tracking, no backend
+- **120+ curated Google Dorks** across 14 categories
+- **5 Search Engines** — Google, Bing, DuckDuckGo, Yandex, Brave
+- **Target domain** support with recent history
+- **Favorites ⭐** (localStorage)
+- **Custom Dork Builder**
+- **Export** TXT / JSON / Favorites
+- **Operator Cheatsheet**
+- **Quick tags** — High Risk, Files, Login, Cloud, API
+- **Dark / Light theme**
+- **Random Dork** button
+- **Share target link**
+- **Expand / Collapse all** categories
+- **URL param** `?target=example.com`
+- Fully responsive, zero tracking
 
 ## Categories
 
-Login Pages • Sensitive Files • Directory Listing • Configuration • Database & API • Email & Contact • Error Messages • Cloud & Storage • Vulnerable Parameters • Subdomains • Source Code & Git • CMS & Frameworks • Network & Infra
+Login Pages • Sensitive Files • Directory Listing • Configuration • Database & API • Email & Contact • Error Messages • Cloud & Storage • Vulnerable Parameters • Subdomains • Source Code & Git • CMS & Frameworks • Network & Infra • Documents & Leaks • IoT & Devices
 
-## Live Demo / Hosting
+## Cloudflare Pages (Free)
 
-### Cloudflare Pages (Recommended)
+1. [Cloudflare Dashboard](https://dash.cloudflare.com) → Workers & Pages → Create → Pages → Connect to Git
+2. Select `sayan9168/dorking-tool`
+3. Framework: **None** · Build command: empty · Output: `/`
+4. Deploy
 
-1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
-2. Select this repository (`sayan9168/dorking-tool`)
-3. Build settings:
-   - Framework preset: **None**
-   - Build command: *(leave empty)*
-   - Build output directory: `/`
-4. **Save and Deploy**
+## Local
 
-### Other options
-- GitHub Pages
-- Vercel / Netlify (just point to the repo)
-
-## Local Usage
-
-Open `index.html` in any modern browser. No server needed.
+Open `index.html` in any browser.
 
 ## License
 
-MIT License — see [LICENSE](LICENSE)
+MIT — see [LICENSE](LICENSE)
 
 ## Disclaimer
 
-This tool is intended **only** for authorized security testing, bug bounty programs, and educational purposes.  
-Unauthorized scanning of systems you do not own or have explicit permission to test is illegal.  
-The author is not responsible for any misuse.
+Authorized security testing, bug bounty, and education only. Unauthorized scanning is illegal.
 
 ## Author
 
-**Sayan Mahata** ([@sayan9168](https://github.com/sayan9168))  
-System Architect & Security Researcher
+**Sayan Mahata** ([@sayan9168](https://github.com/sayan9168))
 
----
-
-⭐ Star the repo if you find it useful!
+⭐ Star if useful!
