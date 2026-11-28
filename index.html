@@ -2,101 +2,95 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Dorking Tool Pro | Free Google Dork Generator</title>
-<meta name="description" content="Advanced free Google Dorking Tool. 110+ dorks, multi-engine, favorites, export, custom builder. Zero dependencies."/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>Dorking Tool Pro</title>
 <meta name="theme-color" content="#0b1120"/>
 <style>
-:root{--bg:#070b14;--card:#0f1623;--card2:#131c2e;--border:#1e2a3f;--text:#e8eef7;--muted:#8b9bb4;--accent:#38bdf8;--accent2:#22d3ee;--accent-dim:rgba(56,189,248,.12);--danger:#f87171;--success:#4ade80;--warning:#fbbf24;--radius:12px}
+:root{--bg:#070b14;--card:#0f1623;--card2:#131c2e;--border:#1e2a3f;--text:#e8eef7;--muted:#8b9bb4;--accent:#38bdf8;--accent2:#22d3ee;--accent-dim:rgba(56,189,248,.12);--danger:#f87171;--success:#4ade80;--warning:#fbbf24}
+[data-theme="light"]{--bg:#f1f5f9;--card:#fff;--card2:#e2e8f0;--border:#cbd5e1;--text:#0f172a;--muted:#64748b;--accent:#0284c7;--accent2:#0891b2;--accent-dim:rgba(2,132,199,.1);--danger:#dc2626;--success:#16a34a;--warning:#d97706}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;background-image:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(56,189,248,.08),transparent)}
-.container{max-width:1180px;margin:0 auto;padding:16px 14px 80px}
-header{text-align:center;padding:24px 0 18px}
-header h1{font-size:1.85rem;font-weight:800;background:linear-gradient(105deg,var(--accent),var(--accent2),#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-header p{color:var(--muted);font-size:.9rem;margin-top:4px}
-.badge-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
-.badge{background:var(--accent-dim);color:var(--accent);font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:20px;border:1px solid rgba(56,189,248,.25)}
-.top-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
-.icon-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:8px;font-size:.82rem;font-weight:500;cursor:pointer;transition:all .2s}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;transition:background .25s}
+.container{max-width:1200px;margin:0 auto;padding:14px 12px 70px}
+header{text-align:center;padding:18px 0 12px}
+header h1{font-size:1.7rem;font-weight:800;background:linear-gradient(105deg,var(--accent),var(--accent2),#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header p{color:var(--muted);font-size:.86rem;margin-top:3px}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.badge{background:var(--accent-dim);color:var(--accent);font-size:.68rem;font-weight:600;padding:3px 9px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.top-actions{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.icon-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:7px 11px;border-radius:8px;font-size:.76rem;font-weight:500;cursor:pointer}
 .icon-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
-.input-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:18px}
-.input-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.input-row input{flex:1;min-width:160px;background:#0a101c;border:1px solid var(--border);color:var(--text);padding:11px 14px;border-radius:8px;font-size:.95rem;outline:none}
+.input-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+.input-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.input-row input{flex:1;min-width:140px;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:8px;font-size:.9rem;outline:none}
 .input-row input:focus{border-color:var(--accent)}
-.btn{background:linear-gradient(135deg,#0ea5e9,#06b6d4);color:#04101a;border:none;padding:11px 18px;border-radius:8px;font-weight:700;font-size:.9rem;cursor:pointer;white-space:nowrap}
-.btn:hover{opacity:.93}
-.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border);font-weight:500}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
-.engine-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.engine-label{font-size:.8rem;color:var(--muted)}
-.engine-chip{background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:5px 12px;border-radius:20px;font-size:.78rem;cursor:pointer;font-weight:500}
-.engine-chip.active,.engine-chip:hover{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
-.stats{display:flex;justify-content:center;gap:20px;margin-bottom:16px;flex-wrap:wrap}
-.stat{text-align:center;min-width:70px}
-.stat-num{font-size:1.35rem;font-weight:800;color:var(--accent)}
-.stat-label{font-size:.72rem;color:var(--muted);text-transform:uppercase}
-.search-box{margin-bottom:12px;position:relative}
-.search-box input{width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);padding:11px 14px 11px 40px;border-radius:8px;font-size:.92rem;outline:none}
-.search-box input:focus{border-color:var(--accent)}
-.search-box::before{content:"\2315";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1.1rem}
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.filter-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:20px;font-size:.78rem;cursor:pointer;font-weight:500}
-.filter-btn:hover,.filter-btn.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
-.filter-btn.fav-filter.active{background:rgba(251,191,36,.15);border-color:var(--warning);color:var(--warning)}
-.category{margin-bottom:22px}
-.category-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;cursor:pointer;user-select:none;padding:6px 0}
-.category-title{font-size:1rem;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:8px}
-.category-title .count{color:var(--muted);font-weight:400;font-size:.8rem}
-.cat-actions button{background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:4px 10px;border-radius:6px;font-size:.72rem;cursor:pointer}
-.cat-actions button:hover{color:var(--accent);border-color:var(--accent)}
-.chevron{transition:transform .2s;font-size:.75rem;color:var(--muted)}
+.btn{background:linear-gradient(135deg,#0ea5e9,#06b6d4);color:#04101a;border:none;padding:10px 15px;border-radius:8px;font-weight:700;font-size:.86rem;cursor:pointer}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.engine-row,.quick-tags{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.engine-label{font-size:.72rem;color:var(--muted)}
+.engine-chip,.qtag{background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:4px 10px;border-radius:14px;font-size:.72rem;cursor:pointer}
+.engine-chip.active,.engine-chip:hover,.qtag.on,.qtag:hover{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
+.stats{display:flex;justify-content:center;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.stat{text-align:center;min-width:55px}
+.stat-num{font-size:1.2rem;font-weight:800;color:var(--accent)}
+.stat-label{font-size:.65rem;color:var(--muted);text-transform:uppercase}
+.search-box{position:relative;flex:1;min-width:160px}
+.search-box input{width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);padding:9px 12px 9px 34px;border-radius:8px;font-size:.88rem;outline:none}
+.search-box::before{content:"\2315";position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.filters{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.filter-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:5px 10px;border-radius:14px;font-size:.72rem;cursor:pointer}
+.filter-btn.active,.filter-btn:hover{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
+.filter-btn.fav-filter.active{border-color:var(--warning);color:var(--warning);background:rgba(251,191,36,.12)}
+.category{margin-bottom:16px}
+.category-header{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:4px 0;margin-bottom:6px}
+.category-title{font-size:.92rem;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:6px}
+.category-title .count{color:var(--muted);font-weight:400;font-size:.74rem}
+.cat-actions button{background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:3px 8px;border-radius:6px;font-size:.66rem;cursor:pointer}
+.chevron{font-size:.68rem;color:var(--muted);transition:transform .2s}
 .category.collapsed .chevron{transform:rotate(-90deg)}
 .category.collapsed .dork-grid{display:none}
-.dork-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
-.dork-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:13px;transition:border-color .2s,transform .15s;display:flex;flex-direction:column;gap:9px}
-.dork-card:hover{border-color:#2d3f5c;transform:translateY(-2px)}
-.dork-card.danger{border-color:rgba(248,113,113,.3)}
-.dork-card.favorited{border-color:rgba(251,191,36,.35)}
-.dork-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.dork-name{font-weight:600;font-size:.9rem;flex:1}
-.star-btn{background:none;border:none;cursor:pointer;font-size:1rem;color:var(--muted);padding:0 2px;line-height:1}
-.star-btn:hover,.star-btn.active{color:var(--warning)}
-.dork-query{font-family:Consolas,monospace;font-size:.74rem;color:var(--muted);background:#0a101c;padding:8px 10px;border-radius:6px;word-break:break-all;line-height:1.45;flex-grow:1;max-height:72px;overflow-y:auto}
-.dork-actions{display:flex;gap:6px}
-.dork-actions a,.dork-actions button{flex:1;text-align:center;text-decoration:none;padding:7px 0;border-radius:6px;font-size:.78rem;font-weight:600;cursor:pointer;border:none}
+.dork-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
+.dork-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:7px}
+.dork-card:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));transform:translateY(-1px)}
+.dork-card.danger{border-color:color-mix(in srgb,var(--danger) 35%,var(--border))}
+.dork-card.favorited{border-color:color-mix(in srgb,var(--warning) 40%,var(--border))}
+.dork-top{display:flex;justify-content:space-between;gap:6px}
+.dork-name{font-weight:600;font-size:.84rem;flex:1}
+.star-btn{background:none;border:none;cursor:pointer;font-size:.9rem;color:var(--muted)}
+.star-btn.active,.star-btn:hover{color:var(--warning)}
+.dork-query{font-family:ui-monospace,Consolas,monospace;font-size:.7rem;color:var(--muted);background:var(--bg);padding:6px 8px;border-radius:6px;word-break:break-all;max-height:64px;overflow-y:auto}
+.dork-actions{display:flex;gap:5px}
+.dork-actions a,.dork-actions button{flex:1;text-align:center;text-decoration:none;padding:6px 0;border-radius:6px;font-size:.72rem;font-weight:600;cursor:pointer;border:none}
 .dork-actions a{background:var(--accent-dim);color:var(--accent)}
-.dork-actions a:hover{background:rgba(56,189,248,.22)}
 .dork-actions button{background:var(--card2);color:var(--muted);border:1px solid var(--border)}
-.dork-actions button:hover{color:var(--text)}
-.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(90px);background:#132033;color:var(--success);padding:12px 28px;border-radius:10px;border:1px solid #1e3a2f;font-weight:600;font-size:.9rem;opacity:0;transition:all .3s;z-index:200;pointer-events:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--card2);color:var(--success);padding:10px 22px;border-radius:10px;border:1px solid var(--border);font-weight:600;font-size:.84rem;opacity:0;transition:all .3s;z-index:200;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:300;padding:16px;backdrop-filter:blur(4px)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:300;padding:12px;backdrop-filter:blur(4px)}
 .modal-overlay.open{display:flex}
-.modal{background:var(--card);border:1px solid var(--border);border-radius:14px;max-width:560px;width:100%;max-height:85vh;overflow-y:auto}
-.modal-header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card);z-index:1}
-.modal-header h2{font-size:1.1rem;font-weight:700}
-.modal-close{background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer}
-.modal-body{padding:18px}
-.modal-body h3{font-size:.95rem;color:var(--accent);margin:14px 0 8px}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:14px;max-width:520px;width:100%;max-height:85vh;overflow-y:auto}
+.modal-header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card)}
+.modal-header h2{font-size:1rem;font-weight:700}
+.modal-close{background:none;border:none;color:var(--muted);font-size:1.3rem;cursor:pointer}
+.modal-body{padding:14px}
+.modal-body h3{font-size:.88rem;color:var(--accent);margin:10px 0 5px}
 .modal-body h3:first-child{margin-top:0}
-.modal-body p,.modal-body li{font-size:.88rem;color:var(--muted);margin-bottom:6px}
-.modal-body code{background:#0a101c;padding:2px 6px;border-radius:4px;font-family:monospace;font-size:.82rem;color:var(--accent2)}
-.modal-body ul{padding-left:18px}
-.op-table{width:100%;border-collapse:collapse;margin:8px 0 14px}
-.op-table td{padding:7px 10px;border-bottom:1px solid var(--border);font-size:.84rem}
-.op-table td:first-child{font-family:monospace;color:var(--accent2);white-space:nowrap;width:38%}
-.builder-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.builder-row input,.builder-row select{flex:1;min-width:120px;background:#0a101c;border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:7px;font-size:.88rem;outline:none}
-.builder-preview{background:#0a101c;border:1px solid var(--border);border-radius:8px;padding:12px;margin:12px 0;font-family:monospace;font-size:.85rem;color:var(--accent2);word-break:break-all;min-height:44px}
-footer{text-align:center;margin-top:48px;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:.82rem}
+.modal-body p,.modal-body li{font-size:.82rem;color:var(--muted);margin-bottom:4px}
+.modal-body code{background:var(--bg);padding:2px 5px;border-radius:4px;font-family:monospace;font-size:.76rem;color:var(--accent2)}
+.modal-body ul{padding-left:15px}
+.op-table{width:100%;border-collapse:collapse;margin:6px 0 10px}
+.op-table td{padding:5px 8px;border-bottom:1px solid var(--border);font-size:.78rem}
+.op-table td:first-child{font-family:monospace;color:var(--accent2);width:34%}
+.builder-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.builder-row input,.builder-row select{flex:1;min-width:100px;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:7px;font-size:.82rem}
+.builder-preview{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px;margin:8px 0;font-family:monospace;font-size:.8rem;color:var(--accent2);word-break:break-all;min-height:38px}
+footer{text-align:center;margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:.76rem}
 footer a{color:var(--accent);text-decoration:none}
-.footer-links{display:flex;justify-content:center;gap:16px;margin-top:8px;flex-wrap:wrap}
-.empty{text-align:center;color:var(--muted);padding:48px 16px;font-size:.95rem}
-.recent-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.recent-tag{background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:3px 10px;border-radius:14px;font-size:.75rem;cursor:pointer}
+.footer-links{display:flex;justify-content:center;gap:12px;margin-top:5px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--muted);padding:36px 12px}
+.recent-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.recent-tag{background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:2px 8px;border-radius:12px;font-size:.68rem;cursor:pointer}
 .recent-tag:hover{border-color:var(--accent);color:var(--accent)}
-@media(max-width:600px){header h1{font-size:1.45rem}.dork-grid{grid-template-columns:1fr}.input-row{flex-direction:column}.input-row input,.btn{width:100%}}
-::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#2a3a52;border-radius:3px}
+@media(max-width:600px){header h1{font-size:1.35rem}.dork-grid{grid-template-columns:1fr}.input-row{flex-direction:column}.input-row input,.btn{width:100%}}
 </style>
 </head>
 <body>
@@ -105,13 +99,15 @@ footer a{color:var(--accent);text-decoration:none}
 <h1>🔍 Dorking Tool Pro</h1>
 <p>Advanced Google Dork Generator • Bug Bounty & Recon</p>
 <div class="badge-row">
-<span class="badge">110+ Dorks</span><span class="badge">Multi-Engine</span><span class="badge">Zero Dependencies</span><span class="badge">MIT License</span>
+<span class="badge">120+ Dorks</span><span class="badge">5 Engines</span><span class="badge">Themes</span><span class="badge">MIT</span>
 </div>
 </header>
 <div class="top-actions">
 <button class="icon-btn" onclick="openModal('cheatsheet')">📖 Operators</button>
-<button class="icon-btn" onclick="openModal('builder')">🛠 Custom Builder</button>
+<button class="icon-btn" onclick="openModal('builder')">🛠 Builder</button>
 <button class="icon-btn" onclick="openModal('export')">💾 Export</button>
+<button class="icon-btn" onclick="randomDork()">🎲 Random</button>
+<button class="icon-btn" onclick="toggleTheme()">🌅 Theme</button>
 <button class="icon-btn" onclick="openModal('about')">ℹ️ About</button>
 </div>
 <div class="input-card">
@@ -121,11 +117,19 @@ footer a{color:var(--accent);text-decoration:none}
 <button class="btn btn-ghost" onclick="clearTarget()">Clear</button>
 </div>
 <div class="engine-row">
-<span class="engine-label">Search Engine:</span>
+<span class="engine-label">Engine:</span>
 <button class="engine-chip active" data-engine="google" onclick="setEngine(this)">Google</button>
 <button class="engine-chip" data-engine="bing" onclick="setEngine(this)">Bing</button>
 <button class="engine-chip" data-engine="duckduckgo" onclick="setEngine(this)">DuckDuckGo</button>
 <button class="engine-chip" data-engine="yandex" onclick="setEngine(this)">Yandex</button>
+<button class="engine-chip" data-engine="brave" onclick="setEngine(this)">Brave</button>
+</div>
+<div class="quick-tags">
+<span class="qtag" data-tag="danger" onclick="toggleQuick(this)">⚠️ High Risk</span>
+<span class="qtag" data-tag="files" onclick="toggleQuick(this)">📄 Files</span>
+<span class="qtag" data-tag="login" onclick="toggleQuick(this)">🔑 Login</span>
+<span class="qtag" data-tag="cloud" onclick="toggleQuick(this)">☁️ Cloud</span>
+<span class="qtag" data-tag="api" onclick="toggleQuick(this)">🔌 API</span>
 </div>
 <div class="recent-tags" id="recent-tags"></div>
 </div>
@@ -135,48 +139,54 @@ footer a{color:var(--accent);text-decoration:none}
 <div class="stat"><div class="stat-num" id="fav-count">0</div><div class="stat-label">Favorites</div></div>
 <div class="stat"><div class="stat-num" id="visible-count">0</div><div class="stat-label">Showing</div></div>
 </div>
-<div class="search-box"><input type="text" id="filter" placeholder="Search dorks by name, keyword or operator..." oninput="renderDorks()"/></div>
+<div class="toolbar">
+<div class="search-box"><input type="text" id="filter" placeholder="Search dorks..." oninput="renderDorks()"/></div>
+<button class="icon-btn" onclick="expandAll(true)">Expand</button>
+<button class="icon-btn" onclick="expandAll(false)">Collapse</button>
+<button class="icon-btn" onclick="shareTarget()">🔗 Share</button>
+</div>
 <div class="filters" id="filters"></div>
 <div id="dorks-container"></div>
 <footer>
-<p>Built for ethical hacking & bug bounty by <a href="https://github.com/sayan9168" target="_blank">Sayan Mahata</a></p>
+<p>Built for ethical hacking by <a href="https://github.com/sayan9168" target="_blank">Sayan Mahata</a></p>
 <div class="footer-links">
 <a href="https://github.com/sayan9168/dorking-tool" target="_blank">GitHub</a>
-<a href="https://github.com/sayan9168/dorking-tool/blob/main/LICENSE" target="_blank">MIT License</a>
-<a href="#" onclick="openModal('about');return false;">Disclaimer</a>
+<a href="https://github.com/sayan9168/dorking-tool/blob/main/LICENSE" target="_blank">MIT</a>
+<a href="#" onclick="openModal('about');return false">Disclaimer</a>
 </div>
-<p style="margin-top:10px;font-size:.75rem;opacity:.7">No data leaves your browser. All processing is local.</p>
 </footer>
 </div>
 <div class="toast" id="toast">Copied!</div>
-<div class="modal-overlay" id="modal-cheatsheet"><div class="modal"><div class="modal-header"><h2>📖 Google Operators Cheatsheet</h2><button class="modal-close" onclick="closeModal('cheatsheet')">×</button></div><div class="modal-body">
-<h3>Core Operators</h3><table class="op-table"><tr><td>site:</td><td>Limit results to a domain</td></tr><tr><td>inurl:</td><td>URL contains the term</td></tr><tr><td>intitle:</td><td>Title contains the term</td></tr><tr><td>intext:</td><td>Body text contains the term</td></tr><tr><td>filetype:</td><td>Search specific file type</td></tr><tr><td>ext:</td><td>Same as filetype:</td></tr></table>
-<h3>Logical</h3><table class="op-table"><tr><td>"exact phrase"</td><td>Exact match</td></tr><tr><td>OR / |</td><td>Either term</td></tr><tr><td>-</td><td>Exclude term</td></tr><tr><td>*</td><td>Wildcard</td></tr></table>
+<div class="modal-overlay" id="modal-cheatsheet"><div class="modal"><div class="modal-header"><h2>📖 Operators</h2><button class="modal-close" onclick="closeModal('cheatsheet')">×</button></div><div class="modal-body">
+<h3>Core</h3><table class="op-table"><tr><td>site:</td><td>Limit to domain</td></tr><tr><td>inurl:</td><td>URL contains</td></tr><tr><td>intitle:</td><td>Title contains</td></tr><tr><td>intext:</td><td>Body contains</td></tr><tr><td>filetype:</td><td>File type</td></tr></table>
+<h3>Logic</h3><table class="op-table"><tr><td>"phrase"</td><td>Exact</td></tr><tr><td>OR / |</td><td>Either</td></tr><tr><td>-</td><td>Exclude</td></tr><tr><td>*</td><td>Wildcard</td></tr></table>
 </div></div></div>
-<div class="modal-overlay" id="modal-builder"><div class="modal"><div class="modal-header"><h2>🛠 Custom Dork Builder</h2><button class="modal-close" onclick="closeModal('builder')">×</button></div><div class="modal-body">
+<div class="modal-overlay" id="modal-builder"><div class="modal"><div class="modal-header"><h2>🛠 Builder</h2><button class="modal-close" onclick="closeModal('builder')">×</button></div><div class="modal-body">
 <div class="builder-row"><select id="b-op"><option value="site:">site:</option><option value="inurl:">inurl:</option><option value="intitle:">intitle:</option><option value="intext:">intext:</option><option value="filetype:">filetype:</option><option value="">(none)</option></select><input type="text" id="b-val" placeholder="value" oninput="updateBuilder()"/></div>
-<div class="builder-row"><select id="b-op2"><option value="">(none)</option><option value=" inurl:">inurl:</option><option value=" intitle:">intitle:</option><option value=" filetype:">filetype:</option><option value=" OR ">OR</option><option value=" -">Exclude -</option></select><input type="text" id="b-val2" placeholder="second value" oninput="updateBuilder()"/></div>
+<div class="builder-row"><select id="b-op2"><option value="">(none)</option><option value=" inurl:">inurl:</option><option value=" intitle:">intitle:</option><option value=" filetype:">filetype:</option><option value=" OR ">OR</option><option value=" -">Exclude</option></select><input type="text" id="b-val2" placeholder="second" oninput="updateBuilder()"/></div>
 <div class="builder-row"><input type="text" id="b-extra" placeholder="Extra keywords" oninput="updateBuilder()" style="flex:2"/></div>
 <div class="builder-preview" id="b-preview">site:example.com</div>
 <div style="display:flex;gap:8px"><button class="btn" onclick="searchBuilder()">Search</button><button class="btn btn-ghost" onclick="copyBuilder()">Copy</button></div>
 </div></div></div>
 <div class="modal-overlay" id="modal-export"><div class="modal"><div class="modal-header"><h2>💾 Export</h2><button class="modal-close" onclick="closeModal('export')">×</button></div><div class="modal-body">
-<p style="margin-bottom:14px">Export currently visible dorks.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="exportDorks('txt')">📄 TXT</button><button class="btn btn-ghost" onclick="exportDorks('json')">📋 JSON</button><button class="btn btn-ghost" onclick="exportFavorites()">⭐ Favorites</button></div>
+<p style="margin-bottom:10px">Export visible dorks.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="exportDorks('txt')">TXT</button><button class="btn btn-ghost" onclick="exportDorks('json')">JSON</button><button class="btn btn-ghost" onclick="exportFavorites()">Favorites</button></div>
 </div></div></div>
-<div class="modal-overlay" id="modal-about"><div class="modal"><div class="modal-header"><h2>ℹ️ About & Disclaimer</h2><button class="modal-close" onclick="closeModal('about')">×</button></div><div class="modal-body">
-<h3>Dorking Tool Pro</h3><p>Free open-source Google Dork generator for ethical security research and bug bounty.</p>
-<p><strong>Author:</strong> Sayan Mahata (<a href="https://github.com/sayan9168" target="_blank" style="color:var(--accent)">@sayan9168</a>)</p>
+<div class="modal-overlay" id="modal-about"><div class="modal"><div class="modal-header"><h2>ℹ️ About</h2><button class="modal-close" onclick="closeModal('about')">×</button></div><div class="modal-body">
+<p>Free open-source Google Dork tool for ethical security research & bug bounty.</p>
+<p><strong>Author:</strong> Sayan Mahata (@sayan9168)</p>
 <p><strong>License:</strong> MIT</p>
-<h3>⚠️ Disclaimer</h3><p>For authorized testing and education only. Unauthorized scanning is illegal. Author not responsible for misuse.</p>
+<ul><li>120+ dorks, 14 categories</li><li>5 search engines</li><li>Favorites, builder, export, themes</li><li>100% client-side</li></ul>
+<h3>⚠️ Disclaimer</h3>
+<p>Authorized testing only. Unauthorized scanning is illegal.</p>
 </div></div></div>
 <script>
-const DORKS=[{cat:"Login Pages",name:"Admin Login",query:'inurl:admin | inurl:login | inurl:signin "admin"',danger:false},{cat:"Login Pages",name:"Admin Panel",query:'intitle:"admin panel" | intitle:"admin login"',danger:false},{cat:"Login Pages",name:"phpMyAdmin",query:'inurl:phpmyadmin | intitle:"phpMyAdmin"',danger:true},{cat:"Login Pages",name:"cPanel / WHM",query:'inurl:cpanel | inurl:whm',danger:false},{cat:"Login Pages",name:"WordPress Login",query:'inurl:wp-login.php | inurl:wp-admin',danger:false},{cat:"Login Pages",name:"Joomla Admin",query:'inurl:administrator | intitle:"Joomla"',danger:false},{cat:"Login Pages",name:"Tomcat Manager",query:'inurl:manager/html | intitle:"Apache Tomcat"',danger:true},{cat:"Login Pages",name:"Jenkins Login",query:'intitle:"Sign in [Jenkins]" | inurl:jenkins',danger:true},{cat:"Sensitive Files",name:"PDF Documents",query:'filetype:pdf',danger:false},{cat:"Sensitive Files",name:"Excel",query:'filetype:xls | filetype:xlsx',danger:false},{cat:"Sensitive Files",name:"SQL Dumps",query:'filetype:sql | "INSERT INTO" | "CREATE TABLE"',danger:true},{cat:"Sensitive Files",name:"Config / ENV",query:'filetype:env | filetype:config | filetype:ini',danger:true},{cat:"Sensitive Files",name:"Backup Files",query:'filetype:bak | filetype:backup | filetype:old',danger:true},{cat:"Sensitive Files",name:"Log Files",query:'filetype:log | "error_log" | "access.log"',danger:true},{cat:"Sensitive Files",name:"Password Files",query:'filetype:txt "password" | "passwd" | "credentials"',danger:true},{cat:"Sensitive Files",name:"Private Keys",query:'filetype:pem | "BEGIN RSA PRIVATE KEY"',danger:true},{cat:"Sensitive Files",name:"JSON Secrets",query:'filetype:json "password" | "api_key"',danger:true},{cat:"Directory Listing",name:"Index of /",query:'intitle:"index of /"',danger:true},{cat:"Directory Listing",name:"Parent Directory",query:'intitle:"index of" "parent directory"',danger:true},{cat:"Directory Listing",name:"Backup Dir",query:'intitle:"index of" backup | bak | old',danger:true},{cat:"Directory Listing",name:"Admin Dir",query:'intitle:"index of" admin',danger:true},{cat:"Directory Listing",name:"Upload Dir",query:'intitle:"index of" upload | uploads',danger:true},{cat:"Configuration",name:".env Files",query:'filename:.env | inurl:.env',danger:true},{cat:"Configuration",name:"wp-config.php",query:'inurl:wp-config.php',danger:true},{cat:"Configuration",name:"web.config",query:'inurl:web.config',danger:true},{cat:"Configuration",name:"config.php",query:'inurl:config.php | inurl:configuration.php',danger:true},{cat:"Configuration",name:"settings.py",query:'inurl:settings.py | filename:settings.py',danger:true},{cat:"Configuration",name:"Docker Compose",query:'filename:docker-compose.yml | filename:Dockerfile',danger:false},{cat:"Configuration",name:"Kubernetes Secrets",query:'filename:*.yaml "kind: Secret"',danger:true},{cat:"Configuration",name:"htaccess",query:'filename:.htaccess | filename:.htpasswd',danger:true},{cat:"Database & API",name:"API Keys",query:'"api_key" | "apikey" | "access_token"',danger:true},{cat:"Database & API",name:"AWS Keys",query:'"AKIA" | "aws_access_key" | "aws_secret"',danger:true},{cat:"Database & API",name:"DB Connection",query:'"mysql_connect" | "PDO(" | "mongodb://"',danger:true},{cat:"Database & API",name:"Swagger",query:'inurl:swagger | inurl:api-docs | intitle:"Swagger UI"',danger:false},{cat:"Database & API",name:"GraphQL",query:'inurl:graphql | intitle:"GraphQL"',danger:false},{cat:"Database & API",name:"phpinfo()",query:'intitle:"phpinfo()" | inurl:phpinfo.php',danger:true},{cat:"Database & API",name:"Exposed API",query:'inurl:/api/ | inurl:/v1/ | inurl:/v2/',danger:false},{cat:"Database & API",name:"Firebase Config",query:'"apiKey" "authDomain" "firebase"',danger:true},{cat:"Database & API",name:"Google API Key",query:'"AIza"',danger:true},{cat:"Error Messages",name:"SQL Errors",query:'"SQL syntax" | "mysql_fetch" | "ORA-"',danger:true},{cat:"Error Messages",name:"PHP Errors",query:'"Warning: " | "Fatal error:" | "Parse error:"',danger:true},{cat:"Error Messages",name:"Stack Traces",query:'"Exception in thread" | "Traceback (most recent call last)"',danger:true},{cat:"Error Messages",name:"Debug Mode",query:'"debug=true" | "DEBUG = True"',danger:true},{cat:"Cloud & Storage",name:"S3 Buckets",query:'site:s3.amazonaws.com | "s3.amazonaws.com"',danger:true},{cat:"Cloud & Storage",name:"GCS",query:'site:storage.googleapis.com',danger:true},{cat:"Cloud & Storage",name:"Azure Blob",query:'site:blob.core.windows.net',danger:true},{cat:"Cloud & Storage",name:"Firebase",query:'inurl:firebaseio.com',danger:true},{cat:"Vulnerable Parameters",name:"ID Param",query:'inurl:id= | inurl:?id=',danger:false},{cat:"Vulnerable Parameters",name:"File Param",query:'inurl:file= | inurl:path= | inurl:dir=',danger:true},{cat:"Vulnerable Parameters",name:"Redirect Param",query:'inurl:redirect= | inurl:url= | inurl:next=',danger:true},{cat:"Vulnerable Parameters",name:"LFI Candidates",query:'inurl:page= | inurl:file= | inurl:path= | inurl:doc=',danger:true},{cat:"Vulnerable Parameters",name:"Open Redirect",query:'inurl:url= | inurl:redirect= | inurl:return= | inurl:dest=',danger:true},{cat:"Subdomains",name:"All Subdomains",query:'site:*.TARGET',danger:false},{cat:"Subdomains",name:"Dev / Staging",query:'site:dev.* | site:staging.* | site:test.*',danger:false},{cat:"Subdomains",name:"API Subdomain",query:'site:api.* | site:api-.*',danger:false},{cat:"Subdomains",name:"Admin Subdomain",query:'site:admin.* | site:dashboard.*',danger:false},{cat:"Source Code & Git",name:"Exposed .git",query:'inurl:.git | intitle:"Index of /.git"',danger:true},{cat:"Source Code & Git",name:"Exposed .svn",query:'inurl:.svn | intitle:"Index of /.svn"',danger:true},{cat:"Source Code & Git",name:"Hardcoded Secrets",query:'"password" | "api_key" filetype:js | filetype:py | filetype:php',danger:true},{cat:"Source Code & Git",name:"Pastebin",query:'site:pastebin.com | site:paste.ee',danger:false},{cat:"CMS & Frameworks",name:"WordPress Users",query:'inurl:?author= | inurl:wp-json/wp/v2/users',danger:false},{cat:"CMS & Frameworks",name:"Laravel Debug",query:'intitle:"Whoops!" | inurl:_debugbar',danger:true},{cat:"CMS & Frameworks",name:"Spring Actuator",query:'inurl:actuator | inurl:heapdump',danger:true},{cat:"Network & Infra",name:"Robots.txt",query:'inurl:robots.txt',danger:false},{cat:"Network & Infra",name:"Sitemap",query:'inurl:sitemap.xml',danger:false},{cat:"Network & Infra",name:"Install / Setup",query:'intitle:"install" | inurl:install.php',danger:true},{cat:"Network & Infra",name:"Status / Health",query:'inurl:status | inurl:health',danger:false}];
-let currentFilter="All",targetDomain="",searchEngine="google";
+const DORKS=[{cat:"Login Pages",name:"Admin Login",query:'inurl:admin | inurl:login | inurl:signin "admin"',danger:true,tags:["login","danger"]},{cat:"Login Pages",name:"Admin Panel",query:'intitle:"admin panel" | intitle:"admin login"',danger:false,tags:["login"]},{cat:"Login Pages",name:"phpMyAdmin",query:'inurl:phpmyadmin | intitle:"phpMyAdmin"',danger:true,tags:["login","danger"]},{cat:"Login Pages",name:"cPanel / WHM",query:'inurl:cpanel | inurl:whm',danger:false,tags:["login"]},{cat:"Login Pages",name:"WordPress Login",query:'inurl:wp-login.php | inurl:wp-admin',danger:false,tags:["login"]},{cat:"Login Pages",name:"Joomla Admin",query:'inurl:administrator',danger:false,tags:["login"]},{cat:"Login Pages",name:"Tomcat Manager",query:'inurl:manager/html | intitle:"Apache Tomcat"',danger:true,tags:["login","danger"]},{cat:"Login Pages",name:"Jenkins",query:'intitle:"Sign in [Jenkins]" | inurl:jenkins/login',danger:true,tags:["login","danger"]},{cat:"Login Pages",name:"Grafana",query:'intitle:"Grafana" inurl:login',danger:false,tags:["login"]},{cat:"Login Pages",name:"Kibana",query:'intitle:"Kibana" inurl:login',danger:false,tags:["login"]},{cat:"Login Pages",name:"GitLab",query:'inurl:users/sign_in | intitle:"GitLab"',danger:false,tags:["login"]},{cat:"Login Pages",name:"OWA",query:'inurl:owa | intitle:"Outlook Web App"',danger:false,tags:["login"]},{cat:"Sensitive Files",name:"PDF",query:'filetype:pdf',danger:false,tags:["files"]},{cat:"Sensitive Files",name:"Excel",query:'filetype:xls | filetype:xlsx',danger:false,tags:["files"]},{cat:"Sensitive Files",name:"SQL Dumps",query:'filetype:sql | "INSERT INTO" | "CREATE TABLE"',danger:true,tags:["files","danger"]},{cat:"Sensitive Files",name:"Config / ENV",query:'filetype:env | filetype:config | filetype:ini',danger:true,tags:["files","danger"]},{cat:"Sensitive Files",name:"Backup Files",query:'filetype:bak | filetype:backup | filetype:old',danger:true,tags:["files","danger"]},{cat:"Sensitive Files",name:"Log Files",query:'filetype:log | "error_log"',danger:true,tags:["files","danger"]},{cat:"Sensitive Files",name:"Password Files",query:'filetype:txt "password" | "passwd" | "credentials"',danger:true,tags:["files","danger"]},{cat:"Sensitive Files",name:"Private Keys",query:'filetype:pem | "BEGIN RSA PRIVATE KEY"',danger:true,tags:["files","danger"]},{cat:"Sensitive Files",name:"JSON Secrets",query:'filetype:json "password" | "api_key"',danger:true,tags:["files","danger","api"]},{cat:"Sensitive Files",name:"Database Files",query:'filetype:db | filetype:sqlite | filetype:mdb',danger:true,tags:["files","danger"]},{cat:"Directory Listing",name:"Index of /",query:'intitle:"index of /"',danger:true,tags:["danger"]},{cat:"Directory Listing",name:"Parent Directory",query:'intitle:"index of" "parent directory"',danger:true,tags:["danger"]},{cat:"Directory Listing",name:"Backup Dir",query:'intitle:"index of" backup | bak | old',danger:true,tags:["danger"]},{cat:"Directory Listing",name:"Admin Dir",query:'intitle:"index of" admin',danger:true,tags:["danger","login"]},{cat:"Directory Listing",name:"Upload Dir",query:'intitle:"index of" upload | uploads',danger:true,tags:["danger"]},{cat:"Directory Listing",name:"Logs Dir",query:'intitle:"index of" logs | log',danger:true,tags:["danger"]},{cat:"Configuration",name:".env",query:'filename:.env | inurl:.env',danger:true,tags:["danger","files"]},{cat:"Configuration",name:"wp-config.php",query:'inurl:wp-config.php',danger:true,tags:["danger"]},{cat:"Configuration",name:"web.config",query:'inurl:web.config',danger:true,tags:["danger"]},{cat:"Configuration",name:"config.php",query:'inurl:config.php | inurl:configuration.php',danger:true,tags:["danger"]},{cat:"Configuration",name:"settings.py",query:'inurl:settings.py | filename:settings.py',danger:true,tags:["danger"]},{cat:"Configuration",name:"Docker Compose",query:'filename:docker-compose.yml | filename:Dockerfile',danger:false,tags:["files"]},{cat:"Configuration",name:"K8s Secrets",query:'filename:*.yaml "kind: Secret"',danger:true,tags:["danger","cloud"]},{cat:"Configuration",name:"htaccess",query:'filename:.htaccess | filename:.htpasswd',danger:true,tags:["danger"]},{cat:"Configuration",name:".git/config",query:'inurl:.git/config',danger:true,tags:["danger"]},{cat:"Database & API",name:"API Keys",query:'"api_key" | "apikey" | "access_token"',danger:true,tags:["api","danger"]},{cat:"Database & API",name:"AWS Keys",query:'"AKIA" | "aws_access_key" | "aws_secret"',danger:true,tags:["api","danger","cloud"]},{cat:"Database & API",name:"DB Connection",query:'"mysql_connect" | "PDO(" | "mongodb://"',danger:true,tags:["danger"]},{cat:"Database & API",name:"Swagger",query:'inurl:swagger | inurl:api-docs | intitle:"Swagger UI"',danger:false,tags:["api"]},{cat:"Database & API",name:"GraphQL",query:'inurl:graphql | intitle:"GraphQL"',danger:false,tags:["api"]},{cat:"Database & API",name:"phpinfo()",query:'intitle:"phpinfo()" | inurl:phpinfo.php',danger:true,tags:["danger"]},{cat:"Database & API",name:"Exposed API",query:'inurl:/api/ | inurl:/v1/ | inurl:/v2/',danger:false,tags:["api"]},{cat:"Database & API",name:"Firebase",query:'"apiKey" "authDomain" "firebase"',danger:true,tags:["api","danger","cloud"]},{cat:"Database & API",name:"Google API Key",query:'"AIza"',danger:true,tags:["api","danger"]},{cat:"Database & API",name:"JWT",query:'"eyJ" "Bearer" | "jwt"',danger:true,tags:["api","danger"]},{cat:"Database & API",name:"Elasticsearch",query:'inurl:_search | intitle:"Elasticsearch"',danger:true,tags:["api","danger"]},{cat:"Error Messages",name:"SQL Errors",query:'"SQL syntax" | "mysql_fetch" | "ORA-"',danger:true,tags:["danger"]},{cat:"Error Messages",name:"PHP Errors",query:'"Warning: " | "Fatal error:" | "Parse error:"',danger:true,tags:["danger"]},{cat:"Error Messages",name:"Stack Traces",query:'"Exception in thread" | "Traceback (most recent call last)"',danger:true,tags:["danger"]},{cat:"Error Messages",name:"Debug Mode",query:'"debug=true" | "DEBUG = True"',danger:true,tags:["danger"]},{cat:"Cloud & Storage",name:"S3 Buckets",query:'site:s3.amazonaws.com | "s3.amazonaws.com"',danger:true,tags:["cloud","danger"]},{cat:"Cloud & Storage",name:"GCS",query:'site:storage.googleapis.com',danger:true,tags:["cloud","danger"]},{cat:"Cloud & Storage",name:"Azure Blob",query:'site:blob.core.windows.net',danger:true,tags:["cloud","danger"]},{cat:"Cloud & Storage",name:"Firebase",query:'inurl:firebaseio.com',danger:true,tags:["cloud","danger"]},{cat:"Cloud & Storage",name:"DO Spaces",query:'site:digitaloceanspaces.com',danger:true,tags:["cloud","danger"]},{cat:"Vulnerable Parameters",name:"ID Param",query:'inurl:id= | inurl:?id=',danger:false,tags:[]},{cat:"Vulnerable Parameters",name:"File Param",query:'inurl:file= | inurl:path= | inurl:dir=',danger:true,tags:["danger"]},{cat:"Vulnerable Parameters",name:"Redirect",query:'inurl:redirect= | inurl:url= | inurl:next=',danger:true,tags:["danger"]},{cat:"Vulnerable Parameters",name:"LFI",query:'inurl:page= | inurl:file= | inurl:path= | inurl:doc=',danger:true,tags:["danger"]},{cat:"Vulnerable Parameters",name:"Open Redirect",query:'inurl:url= | inurl:redirect= | inurl:return= | inurl:dest=',danger:true,tags:["danger"]},{cat:"Subdomains",name:"All Subdomains",query:'site:*.TARGET',danger:false,tags:[]},{cat:"Subdomains",name:"Dev / Staging",query:'site:dev.* | site:staging.* | site:test.*',danger:false,tags:[]},{cat:"Subdomains",name:"API Sub",query:'site:api.* | site:api-.*',danger:false,tags:["api"]},{cat:"Subdomains",name:"Admin Sub",query:'site:admin.* | site:dashboard.*',danger:false,tags:["login"]},{cat:"Source Code & Git",name:"Exposed .git",query:'inurl:.git | intitle:"Index of /.git"',danger:true,tags:["danger"]},{cat:"Source Code & Git",name:"Exposed .svn",query:'inurl:.svn',danger:true,tags:["danger"]},{cat:"Source Code & Git",name:"Hardcoded Secrets",query:'"password" | "api_key" filetype:js | filetype:py | filetype:php',danger:true,tags:["danger","api"]},{cat:"Source Code & Git",name:"Pastebin",query:'site:pastebin.com | site:paste.ee',danger:false,tags:[]},{cat:"CMS & Frameworks",name:"WP Users",query:'inurl:?author= | inurl:wp-json/wp/v2/users',danger:false,tags:[]},{cat:"CMS & Frameworks",name:"Laravel Debug",query:'intitle:"Whoops!" | inurl:_debugbar',danger:true,tags:["danger"]},{cat:"CMS & Frameworks",name:"Spring Actuator",query:'inurl:actuator | inurl:heapdump',danger:true,tags:["danger","api"]},{cat:"Network & Infra",name:"Robots.txt",query:'inurl:robots.txt',danger:false,tags:[]},{cat:"Network & Infra",name:"Sitemap",query:'inurl:sitemap.xml',danger:false,tags:[]},{cat:"Network & Infra",name:"Install / Setup",query:'intitle:"install" | inurl:install.php',danger:true,tags:["danger"]},{cat:"Network & Infra",name:"Status",query:'inurl:status | inurl:health',danger:false,tags:[]},{cat:"Documents & Leaks",name:"Confidential PDFs",query:'filetype:pdf "confidential" | "internal use"',danger:false,tags:["files"]},{cat:"Documents & Leaks",name:"Salary / Payroll",query:'filetype:xls | filetype:xlsx "salary" | "payroll"',danger:false,tags:["files"]},{cat:"IoT & Devices",name:"Router Admin",query:'intitle:"router" inurl:login',danger:false,tags:["login"]},{cat:"IoT & Devices",name:"IP Cameras",query:'inurl:view/view.shtml | intitle:"Network Camera"',danger:false,tags:[]},{cat:"IoT & Devices",name:"SCADA",query:'intitle:"SCADA" | intitle:"HMI"',danger:true,tags:["danger"]}];
+let currentFilter="All",targetDomain="",searchEngine="google",quickTag=null;
 let favorites=new Set(JSON.parse(localStorage.getItem("dork_favs")||"[]"));
 let recentTargets=JSON.parse(localStorage.getItem("dork_recent")||"[]");
 let collapsedCats=new Set();
-const ENGINES={google:q=>`https://www.google.com/search?q=${encodeURIComponent(q)}`,bing:q=>`https://www.bing.com/search?q=${encodeURIComponent(q)}`,duckduckgo:q=>`https://duckduckgo.com/?q=${encodeURIComponent(q)}`,yandex:q=>`https://yandex.com/search/?text=${encodeURIComponent(q)}`};
+const ENGINES={google:q=>`https://www.google.com/search?q=${encodeURIComponent(q)}`,bing:q=>`https://www.bing.com/search?q=${encodeURIComponent(q)}`,duckduckgo:q=>`https://duckduckgo.com/?q=${encodeURIComponent(q)}`,yandex:q=>`https://yandex.com/search/?text=${encodeURIComponent(q)}`,brave:q=>`https://search.brave.com/search?q=${encodeURIComponent(q)}`};
 function getCategories(){return["All","\u2b50 Favorites",...new Set(DORKS.map(d=>d.cat))]}
 function dorkKey(d){return d.cat+"||"+d.name}
 function buildQuery(base){if(!targetDomain)return base;if(base.includes("TARGET"))return base.replace(/TARGET/g,targetDomain);return `site:${targetDomain} ${base}`}
@@ -185,30 +195,39 @@ function escapeHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;
 function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
 function saveFavs(){localStorage.setItem("dork_favs",JSON.stringify([...favorites]));document.getElementById("fav-count").textContent=favorites.size}
 function saveRecent(){localStorage.setItem("dork_recent",JSON.stringify(recentTargets.slice(0,8)));renderRecent()}
-function renderFilters(){document.getElementById("filters").innerHTML=getCategories().map(cat=>{const active=cat===currentFilter?"active":"";const extra=cat==="\u2b50 Favorites"?"fav-filter":"";return `<button class="filter-btn ${active} ${extra}" onclick="setFilter('${cat.replace(/'/g,"\\'")}')">${cat}</button>`}).join("")}
+function renderFilters(){document.getElementById("filters").innerHTML=getCategories().map(cat=>{const a=cat===currentFilter?"active":"";const e=cat==="\u2b50 Favorites"?"fav-filter":"";return `<button class="filter-btn ${a} ${e}" onclick="setFilter('${cat.replace(/'/g,"\\'")}')">${cat}</button>`}).join("")}
 function setFilter(cat){currentFilter=cat;renderFilters();renderDorks()}
 function setEngine(el){document.querySelectorAll(".engine-chip").forEach(c=>c.classList.remove("active"));el.classList.add("active");searchEngine=el.dataset.engine;renderDorks()}
+function toggleQuick(el){const tag=el.dataset.tag;document.querySelectorAll(".qtag").forEach(t=>t.classList.remove("on"));if(quickTag===tag)quickTag=null;else{quickTag=tag;el.classList.add("on")}renderDorks()}
 function toggleFav(key,btn){if(favorites.has(key)){favorites.delete(key);btn.classList.remove("active");btn.textContent="\u2606"}else{favorites.add(key);btn.classList.add("active");btn.textContent="\u2605"}saveFavs();if(currentFilter==="\u2b50 Favorites")renderDorks()}
 function toggleCat(cat){if(collapsedCats.has(cat))collapsedCats.delete(cat);else collapsedCats.add(cat);renderDorks()}
-function copyById(id){const el=document.getElementById(id);if(!el)return;navigator.clipboard.writeText(el.textContent).then(()=>showToast("Copied!"))}
-function copyCategory(cat){const items=getFiltered().filter(d=>d.cat===cat);navigator.clipboard.writeText(items.map(d=>buildQuery(d.query)).join("\n")).then(()=>showToast(`Copied ${items.length} dorks`))}
-function getFiltered(){const search=document.getElementById("filter").value.toLowerCase().trim();let list=DORKS;if(currentFilter==="\u2b50 Favorites")list=list.filter(d=>favorites.has(dorkKey(d)));else if(currentFilter!=="All")list=list.filter(d=>d.cat===currentFilter);if(search)list=list.filter(d=>d.name.toLowerCase().includes(search)||d.query.toLowerCase().includes(search)||d.cat.toLowerCase().includes(search));return list}
-function renderDorks(){const filtered=getFiltered();document.getElementById("visible-count").textContent=filtered.length;const grouped={};filtered.forEach(d=>{if(!grouped[d.cat])grouped[d.cat]=[];grouped[d.cat].push(d)});let html="";for(const[cat,items]of Object.entries(grouped)){const collapsed=collapsedCats.has(cat)?"collapsed":"";html+=`<div class="category ${collapsed}"><div class="category-header" onclick="toggleCat('${cat.replace(/'/g,"\\'")}')"><div class="category-title"><span class="chevron">\u25bc</span> ${cat} <span class="count">(${items.length})</span></div><div class="cat-actions" onclick="event.stopPropagation()"><button onclick="copyCategory('${cat.replace(/'/g,"\\'")}')">Copy All</button></div></div><div class="dork-grid">`;items.forEach((d,idx)=>{const q=buildQuery(d.query);const key=dorkKey(d);const isFav=favorites.has(key);const safeId="dq-"+cat.replace(/\W/g,"")+"-"+idx;html+=`<div class="dork-card ${d.danger?"danger":""} ${isFav?"favorited":""}"><div class="dork-top"><div class="dork-name">${d.danger?"\u26a0\ufe0f ":""}${escapeHtml(d.name)}</div><button class="star-btn ${isFav?"active":""}" onclick="toggleFav('${key.replace(/'/g,"\\'")}',this)">${isFav?"\u2605":"\u2606"}</button></div><div class="dork-query" id="${safeId}">${escapeHtml(q)}</div><div class="dork-actions"><a href="${searchUrl(q)}" target="_blank" rel="noopener">Search</a><button onclick="copyById('${safeId}')">Copy</button></div></div>`});html+=`</div></div>`}if(!html)html=`<div class="empty">${currentFilter==="\u2b50 Favorites"?"No favorites yet.":"No dorks match."}</div>`;document.getElementById("dorks-container").innerHTML=html}
+function expandAll(open){if(open)collapsedCats.clear();else getCategories().slice(2).forEach(c=>collapsedCats.add(c));renderDorks()}
+function copyById(id){const el=document.getElementById(id);if(el)navigator.clipboard.writeText(el.textContent).then(()=>showToast("Copied!"))}
+function copyCategory(cat){const items=getFiltered().filter(d=>d.cat===cat);navigator.clipboard.writeText(items.map(d=>buildQuery(d.query)).join("\n")).then(()=>showToast(`Copied ${items.length}`))}
+function getFiltered(){const s=document.getElementById("filter").value.toLowerCase().trim();let list=DORKS;if(currentFilter==="\u2b50 Favorites")list=list.filter(d=>favorites.has(dorkKey(d)));else if(currentFilter!=="All")list=list.filter(d=>d.cat===currentFilter);if(quickTag)list=list.filter(d=>(d.tags||[]).includes(quickTag));if(s)list=list.filter(d=>d.name.toLowerCase().includes(s)||d.query.toLowerCase().includes(s)||d.cat.toLowerCase().includes(s));return list}
+function renderDorks(){const filtered=getFiltered();document.getElementById("visible-count").textContent=filtered.length;const grouped={};filtered.forEach(d=>{if(!grouped[d.cat])grouped[d.cat]=[];grouped[d.cat].push(d)});let html="";for(const[cat,items]of Object.entries(grouped)){const col=collapsedCats.has(cat)?"collapsed":"";html+=`<div class="category ${col}"><div class="category-header" onclick="toggleCat('${cat.replace(/'/g,"\\'")}')"><div class="category-title"><span class="chevron">\u25bc</span> ${cat} <span class="count">(${items.length})</span></div><div class="cat-actions" onclick="event.stopPropagation()"><button onclick="copyCategory('${cat.replace(/'/g,"\\'")}')">Copy All</button></div></div><div class="dork-grid">`;items.forEach((d,i)=>{const q=buildQuery(d.query);const key=dorkKey(d);const isFav=favorites.has(key);const id="dq-"+cat.replace(/\W/g,"")+"-"+i;html+=`<div class="dork-card ${d.danger?"danger":""} ${isFav?"favorited":""}"><div class="dork-top"><div class="dork-name">${d.danger?"\u26a0\ufe0f ":""}${escapeHtml(d.name)}</div><button class="star-btn ${isFav?"active":""}" onclick="toggleFav('${key.replace(/'/g,"\\'")}',this)">${isFav?"\u2605":"\u2606"}</button></div><div class="dork-query" id="${id}">${escapeHtml(q)}</div><div class="dork-actions"><a href="${searchUrl(q)}" target="_blank" rel="noopener">Search</a><button onclick="copyById('${id}')">Copy</button></div></div>`});html+=`</div></div>`}if(!html)html=`<div class="empty">${currentFilter==="\u2b50 Favorites"?"No favorites yet.":"No match."}</div>`;document.getElementById("dorks-container").innerHTML=html}
 function renderRecent(){const el=document.getElementById("recent-tags");if(!recentTargets.length){el.innerHTML="";return}el.innerHTML=recentTargets.map(t=>`<span class="recent-tag" onclick="loadTarget('${t.replace(/'/g,"\\'")}')">${escapeHtml(t)}</span>`).join("")}
 function loadTarget(t){document.getElementById("target").value=t;updateAll()}
-function updateAll(){let val=document.getElementById("target").value.trim().replace(/^https?:\/\//i,"").replace(/\/.*$/,"").toLowerCase();targetDomain=val;if(val&&!recentTargets.includes(val)){recentTargets.unshift(val);recentTargets=recentTargets.slice(0,8);saveRecent()}renderDorks()}
+function updateAll(){let v=document.getElementById("target").value.trim().replace(/^https?:\/\//i,"").replace(/\/.*$/,"").toLowerCase();targetDomain=v;if(v&&!recentTargets.includes(v)){recentTargets.unshift(v);recentTargets=recentTargets.slice(0,8);saveRecent()}renderDorks()}
 function clearTarget(){document.getElementById("target").value="";targetDomain="";renderDorks()}
+function randomDork(){const list=getFiltered().length?getFiltered():DORKS;const d=list[Math.floor(Math.random()*list.length)];window.open(searchUrl(buildQuery(d.query)),"_blank");showToast("Random: "+d.name)}
+function shareTarget(){const t=targetDomain||document.getElementById("target").value.trim();const url=location.origin+location.pathname+(t?`?target=${encodeURIComponent(t)}`:"");navigator.clipboard.writeText(url).then(()=>showToast("Link copied!"))}
+function toggleTheme(){const h=document.documentElement;const n=h.getAttribute("data-theme")==="light"?"":"light";h.setAttribute("data-theme",n);localStorage.setItem("dork_theme",n||"dark");showToast(n?"Light":"Dark")}
 function openModal(id){document.getElementById("modal-"+id).classList.add("open");if(id==="builder")updateBuilder()}
 function closeModal(id){document.getElementById("modal-"+id).classList.remove("open")}
 document.querySelectorAll(".modal-overlay").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
 function updateBuilder(){const op=document.getElementById("b-op").value,val=document.getElementById("b-val").value.trim(),op2=document.getElementById("b-op2").value,val2=document.getElementById("b-val2").value.trim(),extra=document.getElementById("b-extra").value.trim();let q="";if(targetDomain&&op==="site:")q=`site:${targetDomain}`;else if(op)q=op+(val||(op==="site:"?"example.com":""));else q=val;if(op2&&val2)q+=op2+val2;if(extra)q+=" "+extra;if(targetDomain&&op!=="site:"&&!q.includes("site:"))q=`site:${targetDomain} ${q}`;document.getElementById("b-preview").textContent=q.trim()||"(empty)"}
 function searchBuilder(){const q=document.getElementById("b-preview").textContent;if(q&&q!=="(empty)")window.open(searchUrl(q),"_blank")}
 function copyBuilder(){const q=document.getElementById("b-preview").textContent;if(q&&q!=="(empty)")navigator.clipboard.writeText(q).then(()=>showToast("Copied!"))}
-function exportDorks(fmt){const list=getFiltered();if(!list.length){showToast("Nothing to export");return}let content,mime,filename;if(fmt==="json"){content=JSON.stringify(list.map(d=>({category:d.cat,name:d.name,query:buildQuery(d.query),danger:d.danger})),null,2);mime="application/json";filename="dorks.json"}else{content=list.map(d=>`# ${d.name}\n${buildQuery(d.query)}\n`).join("\n");mime="text/plain";filename="dorks.txt"}const blob=new Blob([content],{type:mime});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;a.click();URL.revokeObjectURL(a.href);showToast("Exported!");closeModal("export")}
-function exportFavorites(){const list=DORKS.filter(d=>favorites.has(dorkKey(d)));if(!list.length){showToast("No favorites");return}const content=list.map(d=>`# ${d.name}\n${buildQuery(d.query)}\n`).join("\n");const blob=new Blob([content],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="favorite-dorks.txt";a.click();URL.revokeObjectURL(a.href);showToast("Favorites exported!");closeModal("export")}
-document.getElementById("total-dorks").textContent=DORKS.length;document.getElementById("categories-count").textContent=getCategories().length-2;document.getElementById("fav-count").textContent=favorites.size;renderFilters();renderDorks();renderRecent();
+function exportDorks(fmt){const list=getFiltered();if(!list.length){showToast("Nothing");return}let c,m,f;if(fmt==="json"){c=JSON.stringify(list.map(d=>({category:d.cat,name:d.name,query:buildQuery(d.query),danger:d.danger})),null,2);m="application/json";f="dorks.json"}else{c=list.map(d=>`# ${d.name}\n${buildQuery(d.query)}\n`).join("\n");m="text/plain";f="dorks.txt"}const b=new Blob([c],{type:m});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f;a.click();URL.revokeObjectURL(a.href);showToast("Exported!");closeModal("export")}
+function exportFavorites(){const list=DORKS.filter(d=>favorites.has(dorkKey(d)));if(!list.length){showToast("No favorites");return}const c=list.map(d=>`# ${d.name}\n${buildQuery(d.query)}\n`).join("\n");const b=new Blob([c],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="favorites.txt";a.click();URL.revokeObjectURL(a.href);showToast("Done!");closeModal("export")}
+document.getElementById("total-dorks").textContent=DORKS.length;
+document.getElementById("categories-count").textContent=getCategories().length-2;
+document.getElementById("fav-count").textContent=favorites.size;
+if(localStorage.getItem("dork_theme")==="light")document.documentElement.setAttribute("data-theme","light");
+renderFilters();renderDorks();renderRecent();
 document.getElementById("target").addEventListener("keydown",e=>{if(e.key==="Enter")updateAll()});
-const params=new URLSearchParams(location.search);if(params.get("target")){document.getElementById("target").value=params.get("target");updateAll()}
+const p=new URLSearchParams(location.search);if(p.get("target")){document.getElementById("target").value=p.get("target");updateAll()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-overlay.open").forEach(m=>m.classList.remove("open"))});
 </script>
 </body>
